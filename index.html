@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивний макет</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #333;
+            color: #fff;
+            padding: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav > ul > li {
+            margin-right: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+        }
+
+        /* Дворівневе меню */
+        nav ul li ul {
+            display: none;
+            position: absolute;
+            background: #444;
+            padding: 0;
+            top: 100%;
+            left: 0;
+            min-width: 150px;
+        }
+
+        nav ul li:hover ul {
+            display: block;
+        }
+
+        nav ul li ul li {
+            border-bottom: 1px solid #555;
+        }
+
+        /* Сітка */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        main {
+            background: #f0f0f0;
+            padding: 10px;
+        }
+
+        aside {
+            background: #fafafa;
+            padding: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Слайдер */
+        .slider {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .slides {
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slides img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Акордеон */
+        .accordion {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #ccc;
+        }
+
+        .accordion-header {
+            background: #ddd;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 10px;
+            background: white;
+        }
+
+        /* Форма */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        form label {
+            margin: 5px 0 2px;
+        }
+
+        form input, form textarea, form select {
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+
+        form button {
+            padding: 10px;
+            border: none;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #555;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Мій сайт</h1>
+    <nav>
+        <ul>
+            <li><a href="#">Головна</a></li>
+            <li><a href="#">Про нас</a>
+                <ul>
+                    <li><a href="#">Команда</a></li>
+                    <li><a href="#">Історія</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Послуги</a>
+                <ul>
+                    <li><a href="#">Веб-дизайн</a></li>
+                    <li><a href="#">Маркетинг</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Контакти</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <aside id="left">
+        <h2>Слайдер</h2>
+        <div class="slider">
+            <div class="slides">
+                <img src="images/13project1.jpg" alt="Photo">
+                <img src="images/13project2.jpg" alt="Photo">
+                <img src="images/13project3.jpg" alt="Photo">
+                <img src="images/13project4.webp" alt="Photo">
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        <h2>Акордеон</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header">Розділ 1</div>
+                <div class="accordion-content">Текст розділу 1</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Розділ 2</div>
+                <div class="accordion-content">Текст розділу 2</div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">Розділ 3</div>
+                <div class="accordion-content">Текст розділу 3</div>
+            </div>
+        </div>
+
+        <h2>Форма</h2>
+        <form>
+            <label>Ім'я</label>
+            <label>
+                <input type="text" name="name" required>
+            </label>
+            <label>Email</label>
+            <label>
+                <input type="email" name="email" required>
+            </label>
+            <label>Телефон</label>
+            <label>
+                <input type="tel" name="phone">
+            </label>
+            <label>Тема</label>
+            <label>
+                <input type="text" name="subject">
+            </label>
+            <label>Повідомлення</label>
+            <label>
+                <textarea name="message"></textarea>
+            </label>
+            <button type="submit">Надіслати</button>
+            <button type="reset">Очистити</button>
+        </form>
+    </main>
+
+    <aside id="right">
+        <h2>Додаткова інформація</h2>
+        <p>Тут може бути будь-який текст або віджети.</p>
+    </aside>
+</div>
+
+<footer>
+    <p>&copy; 2025 Мій сайт</p>
+</footer>
+
+<script>
+    // Слайдер
+    let index = 0;
+    const slides = document.querySelector(".slides");
+    const images = document.querySelectorAll(".slides img");
+    function showNextSlide() {
+        index++;
+        if (index >= images.length) index = 0;
+        slides.style.transform = `translateY(-${index * 400}px)`;
+    }
+    setInterval(showNextSlide, 2000);
+
+    // Акордеон
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.addEventListener("click", () => {
+            const content = header.nextElementSibling;
+            content.style.display = (content.style.display === "block") ? "none" : "block";
+        });
+    });
+</script>
+</body>
+</html>
